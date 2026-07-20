@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-page: #fef6f3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fdf2ed;
+  --color-primary: #f46a4a;
+  --color-primary-hover: #e05535;
+  --color-primary-light: #feeae3;
+  --color-secondary: #6b8a9e;
+  --color-secondary-light: #eef4f7;
+  --color-success: #34a86e;
+  --color-success-light: #e6f7ef;
+  --color-warning: #e8a640;
+  --color-warning-light: #fef3e0;
+  --color-danger: #d64545;
+  --color-danger-light: #fce8e8;
+  --color-info: #4f8edb;
+  --color-info-light: #e8f0fc;
+  --color-text-heading: #2a1c17;
+  --color-text-body: #5c4a44;
+  --color-text-muted: #9a867d;
+  --color-border: #e6d6ce;
+  --color-ring: #f46a4a;
+  --font-family-sans: 'Inter', sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(160deg, #fef6f3 0%, #fff8f5 50%, #fefaf7 100%);
+  background-attachment: fixed;
+  color: #5c4a44;
+  min-height: 100vh;
+}
+
+*:focus-visible {
+  outline: none;
+  ring: 2px solid var(--color-ring);
+  ring-offset: 2px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media print {
+  .no-print { display: none; }
+}
