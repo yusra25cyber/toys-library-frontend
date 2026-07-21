@@ -10,7 +10,7 @@ const accentColors = {
 
 export function StatCard({ value, label, accent = 'primary', icon: Icon }) {
   return (
-    <div className="bg-white rounded-xl border border-border shadow-sm p-5 hover:shadow-md hover:-translate-y-0.5 transition-all">
+    <div className="bg-surface rounded-xl border border-border shadow-sm p-5 hover:shadow-md hover:-translate-y-0.5 transition-all">
       <div className="flex items-center justify-between mb-2">
         <span className="text-2xl font-bold text-text-heading">{value}</span>
         {Icon && (

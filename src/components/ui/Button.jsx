@@ -2,8 +2,8 @@ import { cn } from '../../lib/utils';
 
 const variants = {
   primary: 'bg-primary text-white hover:bg-primary-hover shadow-sm active:shadow-inner',
-  secondary: 'bg-white text-text-body border border-border hover:bg-page hover:border-primary/30 active:bg-slate-50',
-  ghost: 'bg-transparent text-text-body hover:bg-slate-100 active:bg-slate-200',
+  secondary: 'bg-white text-text-body border border-border hover:bg-page hover:border-primary/30 active:bg-primary-light/30',
+  ghost: 'bg-transparent text-text-body hover:bg-primary-light/20 active:bg-primary-light/40',
   danger: 'bg-danger text-white hover:bg-red-700 shadow-sm active:shadow-inner',
 };
 

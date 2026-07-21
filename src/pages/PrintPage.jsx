@@ -169,7 +169,7 @@ function PrintPage() {
               <div className="p-8 text-center"><p className="text-text-muted">No assignments in this session.</p></div>
             ) : (
               <table className="w-full text-sm">
-                <thead className="bg-slate-50">
+                <thead className="bg-primary-light/30">
                   <tr>
                     <th className="px-5 py-3 text-left text-xs font-semibold text-secondary uppercase">#</th>
                     <th className="px-5 py-3 text-left text-xs font-semibold text-secondary uppercase">Student</th>
@@ -182,7 +182,7 @@ function PrintPage() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {summary.assignments.map((a, i) => (
-                    <tr key={a._id} className="hover:bg-slate-50">
+                    <tr key={a._id} className="hover:bg-primary-light/20">
                       <td className="px-5 py-3 text-text-muted">{i + 1}</td>
                       <td className="px-5 py-3 font-medium text-text-heading">{a.studentId?.name || 'Unknown'}</td>
                       <td className="px-5 py-3 text-text-muted">{a.studentId?.rollNumber || 'N/A'}</td>

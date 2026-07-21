@@ -172,6 +172,7 @@ function SessionsPage() {
         setShowCaptionModal(true);
         setUploading(false);
       };
+      reader.onerror = () => { toast.error('Failed to read file'); setUploading(false); };
       reader.readAsDataURL(file);
     } catch { toast.error('Failed to read file'); setUploading(false); }
   };

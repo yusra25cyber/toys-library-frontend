@@ -27,7 +27,7 @@ function VerifyEmailPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="bg-white rounded-xl shadow-sm border border-border p-8 w-full max-w-sm">
+      <div className="bg-surface rounded-xl shadow-sm border border-border p-8 w-full max-w-sm">
         <div className="text-center mb-8">
           <h1 className="text-xl font-bold text-text-heading">Check Your Email</h1>
           <p className="text-sm text-text-muted mt-2">We sent a 6-digit code to:</p>

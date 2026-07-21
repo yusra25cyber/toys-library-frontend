@@ -78,7 +78,7 @@ function RegisterPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="bg-white rounded-xl shadow-sm border border-border p-8 w-full max-w-sm">
+      <div className="bg-surface rounded-xl shadow-sm border border-border p-8 w-full max-w-sm">
         <div className="text-center mb-8">
           <h1 className="text-xl font-bold text-text-heading">Join Toys Library</h1>
           <p className="text-sm text-text-muted mt-1">Choose how you want to join</p>
@@ -86,7 +86,7 @@ function RegisterPage() {
 
         {step === 'choose' && (
           <div className="space-y-3">
-            <button onClick={() => setStep('viewer')} className="w-full bg-white border border-border rounded-xl p-4 text-left hover:border-primary transition-all cursor-pointer">
+            <button onClick={() => setStep('viewer')} className="w-full bg-surface border border-border rounded-xl p-4 text-left hover:border-primary transition-all cursor-pointer">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-primary-light rounded-lg flex items-center justify-center text-sm font-bold text-primary">V</div>
                 <div>
@@ -96,7 +96,7 @@ function RegisterPage() {
               </div>
             </button>
 
-            <button onClick={() => setStep('volunteer')} className="w-full bg-white border border-border rounded-xl p-4 text-left hover:border-primary transition-all cursor-pointer">
+            <button onClick={() => setStep('volunteer')} className="w-full bg-surface border border-border rounded-xl p-4 text-left hover:border-primary transition-all cursor-pointer">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-info-light rounded-lg flex items-center justify-center text-sm font-bold text-info">V</div>
                 <div>
@@ -106,7 +106,7 @@ function RegisterPage() {
               </div>
             </button>
 
-            <button onClick={() => setStep('admin')} className="w-full bg-white border border-border rounded-xl p-4 text-left hover:border-primary transition-all cursor-pointer">
+            <button onClick={() => setStep('admin')} className="w-full bg-surface border border-border rounded-xl p-4 text-left hover:border-primary transition-all cursor-pointer">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-success-light rounded-lg flex items-center justify-center text-sm font-bold text-success">A</div>
                 <div>

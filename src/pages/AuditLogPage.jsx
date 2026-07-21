@@ -45,7 +45,7 @@ function AuditLogPage() {
         <Lock size={48} className="mx-auto mb-4 text-text-muted" strokeWidth={1.5} />
         <h2 className="text-lg font-bold text-text-heading mb-2">Access Denied</h2>
         <p className="text-text-muted mb-6">Only admins can view this page.</p>
-        <Link to="/" className="no-underline"><Button>Go Home</Button></Link>
+        <Link to="/dashboard" className="no-underline"><Button>Go Home</Button></Link>
       </Card>
     );
   }
@@ -98,7 +98,7 @@ function AuditLogPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {logs.map((log) => (
-                  <tr key={log._id} className="hover:bg-slate-50 transition-colors">
+                  <tr key={log._id} className="hover:bg-primary-light/20 transition-colors">
                     <td className="py-3 pr-4 whitespace-nowrap text-text-muted">
                       {new Date(log.createdAt).toLocaleString()}
                     </td>

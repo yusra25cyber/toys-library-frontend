@@ -79,7 +79,7 @@ function StudentProfilePage() {
         ) : (
           <div className="divide-y divide-border">
             {history.map((item) => (
-              <div key={item._id} className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+              <div key={item._id} className="px-5 py-4 flex items-center justify-between hover:bg-primary-light/20 transition-colors">
                 <div className="flex items-center gap-3">
                   <Avatar name={item.toyTypeId?.name || 'T'} />
                   <div>

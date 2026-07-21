@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import * as XLSX from 'xlsx';
 import { useAuth } from '../context/AuthContext';
-import { fetchClasses, fetchStudents, createStudent, updateStudent, deleteStudent, bulkCreateStudents } from '../services/api';
+import API, { fetchClasses, fetchStudents, createStudent, updateStudent, deleteStudent, bulkCreateStudents } from '../services/api';
 import { Card } from '../components/ui/Card';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Input } from '../components/ui/Input';

@@ -6,7 +6,8 @@ import { Button } from './ui/Button';
 import { Menu, X } from 'lucide-react';
 
 const navItems = [
-  { path: '/', label: 'Dashboard' },
+  { path: '/', label: 'Home' },
+  { path: '/dashboard', label: 'Dashboard' },
   { path: '/classes', label: 'Classes' },
   { path: '/students', label: 'Students' },
   { path: '/toy-types', label: 'Toys' },
@@ -65,10 +66,10 @@ export function Navbar() {
   const mainNav = navItems.filter(item => !item.roles || item.roles.includes(user?.role));
 
   return (
-    <nav className="bg-white/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 print:hidden shadow-sm">
+    <nav className="bg-surface/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 print:hidden shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
-          <Link to="/" className="no-underline flex items-center gap-2 shrink-0">
+          <Link to="/dashboard" className="no-underline flex items-center gap-2 shrink-0">
             <span className="text-base font-bold bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent tracking-tight">Toys Library</span>
           </Link>
 
@@ -115,7 +116,7 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="lg:hidden border-t border-border bg-white shadow-lg max-h-[80vh] overflow-y-auto" style={{ animation: 'fadeIn 0.15s ease-out' }}>
+        <div className="lg:hidden border-t border-border bg-surface shadow-lg max-h-[80vh] overflow-y-auto" style={{ animation: 'fadeIn 0.15s ease-out' }}>
           <div className="px-4 py-2 space-y-0.5">
             {mainNav.map((item) => (
               <MobileNavLink key={item.path} to={item.path} label={item.label} active={isActive(item.path)} onClick={() => setMenuOpen(false)} />

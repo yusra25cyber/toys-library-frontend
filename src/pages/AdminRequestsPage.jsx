@@ -60,7 +60,7 @@ function AdminRequestsPage() {
         <Lock size={48} className="mx-auto mb-4 text-text-muted" strokeWidth={1.5} />
         <h2 className="text-lg font-bold text-text-heading mb-2">Access Denied</h2>
         <p className="text-text-muted mb-6">Only admins can view this page.</p>
-        <Link to="/" className="no-underline"><Button>Go Home</Button></Link>
+        <Link to="/dashboard" className="no-underline"><Button>Go Home</Button></Link>
       </Card>
     );
   }
@@ -84,7 +84,7 @@ function AdminRequestsPage() {
         ) : (
           <div className="divide-y divide-border">
             {volunteerRequests.map((req) => (
-              <div key={req._id} className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+              <div key={req._id} className="px-5 py-4 flex items-center justify-between hover:bg-primary-light/20 transition-colors">
                 <div className="flex items-center gap-3">
                   <Avatar name={req.name} />
                   <div>
@@ -117,7 +117,7 @@ function AdminRequestsPage() {
         ) : (
           <div className="divide-y divide-border">
             {adminRequests.map((req) => (
-              <div key={req._id} className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+              <div key={req._id} className="px-5 py-4 flex items-center justify-between hover:bg-primary-light/20 transition-colors">
                 <div className="flex items-center gap-3">
                   <Avatar name={req.name} />
                   <div>

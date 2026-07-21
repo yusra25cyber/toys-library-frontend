@@ -61,12 +61,12 @@ function ReportsPage() {
           ) : (
             <div className="divide-y divide-border">
               {topBorrowers.map((item, index) => (
-                <div key={index} className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                <div key={index} className="px-5 py-4 flex items-center justify-between hover:bg-primary-light/20 transition-colors">
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold ${
                       index === 0 ? 'bg-primary-light text-primary' :
                       index === 1 ? 'bg-warning-light text-warning' :
-                      index === 2 ? 'bg-danger-light text-danger' : 'bg-slate-100 text-text-muted'
+                      index === 2 ? 'bg-danger-light text-danger' : 'bg-surface-alt text-text-muted'
                     }`}>{index + 1}</div>
                     <div>
                       <Link to={`/students/${item.student._id}`} className="text-sm font-medium text-text-heading hover:text-primary no-underline">{item.student.name}</Link>
@@ -96,7 +96,7 @@ function ReportsPage() {
                 const maxCount = topToyTypes[0].count;
                 const percentage = Math.round((item.count / maxCount) * 100);
                 return (
-                  <div key={index} className="px-5 py-4 hover:bg-slate-50 transition-colors">
+                  <div key={index} className="px-5 py-4 hover:bg-primary-light/20 transition-colors">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <span className="text-lg">{item.toyType.icon}</span>
@@ -104,7 +104,7 @@ function ReportsPage() {
                       </div>
                       <span className="text-sm font-bold text-text-heading">{item.count}</span>
                     </div>
-                    <div className="w-full bg-slate-100 rounded-full h-2">
+                    <div className="w-full bg-page rounded-full h-2">
                       <div className="bg-primary h-2 rounded-full transition-all" style={{ width: `${percentage}%` }} />
                     </div>
                   </div>
@@ -127,7 +127,7 @@ function ReportsPage() {
             {classStats.map((cls, index) => {
               const returnRate = cls.total > 0 ? Math.round((cls.returned / cls.total) * 100) : 0;
               return (
-                <div key={index} className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                <div key={index} className="px-5 py-4 flex items-center justify-between hover:bg-primary-light/20 transition-colors">
                   <div className="flex items-center gap-3">
                     <Avatar name={cls.name} />
                     <div>

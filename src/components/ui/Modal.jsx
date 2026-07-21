@@ -37,7 +37,7 @@ export function Modal({ open, onClose, title, children }) {
       <div
         ref={ref}
         tabIndex={-1}
-        className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[85vh] overflow-y-auto"
+        className="bg-surface rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[85vh] overflow-y-auto"
         style={{ animation: 'zoomIn 0.15s ease-out' }}
         onClick={(e) => e.stopPropagation()}
       >

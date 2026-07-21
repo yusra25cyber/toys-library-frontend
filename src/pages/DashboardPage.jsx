@@ -104,7 +104,7 @@ function DashboardPage() {
   const UserCard = ({ person, onClick }) => (
     <button
       onClick={() => onClick(person)}
-      className="w-full text-left bg-white rounded-xl border border-border p-4 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+      className="w-full text-left bg-surface rounded-xl border border-border p-4 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
     >
       <div className="flex items-start gap-3">
         <Avatar src={person.avatar} name={person.name} seed={person._id} size="lg" shape="circle" />
@@ -282,7 +282,7 @@ function DashboardPage() {
         ) : (
           <div className="divide-y divide-border">
             {overdue.map((item) => (
-              <div key={item._id} className="px-5 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+              <div key={item._id} className="px-5 py-4 flex items-center justify-between hover:bg-primary-light/20 transition-colors">
                 <div className="flex items-center gap-3">
                   <Avatar name={item.studentId?.name} />
                   <div>
@@ -303,7 +303,7 @@ function DashboardPage() {
       {popup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setPopup(null)}>
           <div
-            className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[85vh] flex flex-col"
+            className="bg-surface rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[85vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-border px-5 py-4 shrink-0">

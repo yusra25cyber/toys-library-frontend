@@ -12,7 +12,7 @@ export function Table({ children, className }) {
 
 export function THead({ children }) {
   return (
-    <thead className="bg-slate-50 text-left">
+    <thead className="bg-primary-light/30 text-left">
       {children}
     </thead>
   );
@@ -36,7 +36,7 @@ export function Td({ children, className }) {
 
 export function Tr({ children, className }) {
   return (
-    <tr className={cn('hover:bg-slate-50 transition-colors', className)}>
+    <tr className={cn('hover:bg-primary-light/20 transition-colors', className)}>
       {children}
     </tr>
   );

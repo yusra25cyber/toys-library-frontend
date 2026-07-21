@@ -161,7 +161,7 @@ function UserProfilePage() {
     return (
       <div className="text-center py-16">
         <p className="text-text-muted">User not found.</p>
-        <Link to="/" className="text-primary font-medium mt-4 inline-block no-underline hover:underline">Back to Home</Link>
+        <Link to="/dashboard" className="text-primary font-medium mt-4 inline-block no-underline hover:underline">Back to Home</Link>
       </div>
     );
   }

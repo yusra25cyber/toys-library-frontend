@@ -122,7 +122,7 @@ function UsersManagementPage() {
         <Shield size={48} className="mx-auto mb-4 text-text-muted" strokeWidth={1.5} />
         <h2 className="text-lg font-bold text-text-heading mb-2">Access Denied</h2>
         <p className="text-text-muted mb-6">Only admins can manage users.</p>
-        <Link to="/" className="no-underline"><Button>Go Home</Button></Link>
+        <Link to="/dashboard" className="no-underline"><Button>Go Home</Button></Link>
       </Card>
     );
   }

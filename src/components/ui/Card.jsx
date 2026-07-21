@@ -2,7 +2,7 @@ import { cn } from '../../lib/utils';
 
 export function Card({ children, className, ...props }) {
   return (
-    <div className={cn('bg-white rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200', className)} {...props}>
+    <div className={cn('bg-surface rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200', className)} {...props}>
       {children}
     </div>
   );
