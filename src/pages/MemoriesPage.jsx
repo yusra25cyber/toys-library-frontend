@@ -95,7 +95,7 @@ function MemoriesPage() {
                 <div className="absolute inset-0 rounded-xl bg-black/0 group-hover:bg-black/30 transition-colors" />
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
                   {user?.role === 'admin' && (
-                    <button onClick={() => setConfirm({ open: true, id: memory._id })} className="bg-danger text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors cursor-pointer">
+                    <button onClick={() => setConfirm({ open: true, id: memory._id })} className="bg-danger text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-danger/80 transition-colors cursor-pointer">
                       <Trash2 size={14} />
                     </button>
                   )}

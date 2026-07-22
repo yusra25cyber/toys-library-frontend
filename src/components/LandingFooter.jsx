@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
 export function LandingFooter() {
   return (
@@ -37,20 +37,15 @@ export function LandingFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-text-heading mb-3">Repositories</h3>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="https://github.com/anomalyco/toys-library"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-primary transition-colors no-underline"
-                >
-                  <ExternalLink size={14} />
-                  View on GitHub
-                </a>
-              </li>
-            </ul>
+            <h3 className="text-sm font-semibold text-text-heading mb-3">About</h3>
+            <div className="space-y-3">
+              <p className="text-sm text-text-muted leading-relaxed">
+                Made with <Heart size={13} className="inline-block text-primary fill-primary align-text-top" /> by Yusra Samreen
+              </p>
+              <p className="text-xs text-text-muted/70 leading-relaxed italic">
+                For the children, volunteers, and community behind the Toy Library.
+              </p>
+            </div>
           </div>
         </div>
 

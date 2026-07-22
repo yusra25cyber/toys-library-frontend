@@ -57,12 +57,12 @@ function StudentsPage() {
     try { const res = await fetchClasses(); setClasses(res.data.classes); } catch {}
   };
 
-  const loadStudents = async (classId, searchTerm = '', pageNum = page) => {
+  const loadStudents = async (classId, searchTerm = '', pageNum = 1) => {
     try {
       const res = await API.get('/students', { params: { classId, search: searchTerm, page: pageNum, limit: 50 } });
       setStudents(res.data.students);
       setTotalPages(res.data.pages || 1);
-    } catch {}
+    } catch { toast.error('Failed to load students'); }
   };
 
   const selectClass = (classId) => {
@@ -83,15 +83,17 @@ function StudentsPage() {
     try {
       await createStudent({ name: newStudent.name, rollNumber: newStudent.rollNumber, classId: selectedClass });
       setNewStudent({ name: '', rollNumber: '' });
+      setPage(1);
+      setSearch('');
       toast.success('Student added');
-      loadStudents(selectedClass, search);
+      loadStudents(selectedClass, '', 1);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not add student');
     } finally { setLoading(false); }
   };
 
   const handleDelete = async (id) => {
-    try { await deleteStudent(id); toast.success('Student removed'); loadStudents(selectedClass, search); }
+    try { await deleteStudent(id); setPage(1); setSearch(''); toast.success('Student removed'); loadStudents(selectedClass, '', 1); }
     catch { toast.error('Could not delete student'); }
   };
 
@@ -104,10 +106,12 @@ function StudentsPage() {
     if (!editingStudent || !editForm.name.trim()) return;
     try {
       await updateStudent(editingStudent._id, { name: editForm.name, rollNumber: editForm.rollNumber });
+      setPage(1);
+      setSearch('');
       toast.success('Student updated');
       setEditingStudent(null);
       setEditForm({ name: '', rollNumber: '' });
-      loadStudents(selectedClass, search);
+      loadStudents(selectedClass, '', 1);
     } catch (err) { toast.error(err.response?.data?.message || 'Could not update'); }
   };
 
@@ -134,10 +138,12 @@ function StudentsPage() {
     setBulkLoading(true);
     try {
       const res = await bulkCreateStudents({ students: bulkPreview, classId: selectedClass });
+      setPage(1);
+      setSearch('');
       toast.success(res.data.message);
       setShowBulkModal(false);
       setBulkPreview([]);
-      loadStudents(selectedClass, search);
+      loadStudents(selectedClass, '', 1);
       if (fileRef.current) fileRef.current.value = '';
     } catch (err) { toast.error(err.response?.data?.message || 'Bulk upload failed'); }
     finally { setBulkLoading(false); }

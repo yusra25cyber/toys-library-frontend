@@ -5,6 +5,7 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { LandingNavbar } from '../components/LandingNavbar';
 import { LandingFooter } from '../components/LandingFooter';
 import { Button } from '../components/ui/Button';
+import { Modal } from '../components/ui/Modal';
 import {
   Users, BookOpen, Calendar, Puzzle, Camera,
   Heart, BarChart3, Shield, ArrowRight, ChevronDown,
@@ -140,32 +141,32 @@ function FAQItem({ question, answer, open, onToggle }) {
   );
 }
 
-function GuideCard({ guide, active, onToggle }) {
+function GuideCard({ guide, onClick }) {
   return (
-    <div className="bg-surface/70 border border-border rounded-xl overflow-hidden hover:shadow-sm hover:border-primary/20 transition-all duration-200">
-      <button
-        onClick={onToggle}
-        className="w-full p-5 text-left cursor-pointer"
-        aria-expanded={active}
-      >
-        <h3 className="text-sm font-semibold text-text-heading mb-1.5">{guide.title}</h3>
-        <p className="text-sm text-text-muted leading-relaxed">{guide.description}</p>
-      </button>
-      {active && (
-        <div className="px-5 pb-5 border-t border-border" style={{ animation: 'fadeIn 0.2s ease-out' }}>
-          <ol className="mt-3 space-y-2">
-            {guide.steps.map((step, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-sm text-text-body">
-                <span className="w-5 h-5 rounded-full bg-primary-light text-primary text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  {i + 1}
-                </span>
-                <span className="leading-relaxed">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
-    </div>
+    <button
+      onClick={onClick}
+      className="w-full bg-surface/70 border border-border rounded-xl p-5 text-left hover:shadow-sm hover:border-primary/20 transition-all duration-200 cursor-pointer"
+    >
+      <h3 className="text-sm font-semibold text-text-heading mb-1.5">{guide.title}</h3>
+      <p className="text-sm text-text-muted leading-relaxed">{guide.description}</p>
+    </button>
+  );
+}
+
+function GuideModal({ open, onClose, guide }) {
+  return (
+    <Modal open={open} onClose={onClose} title={guide.title}>
+      <ol className="space-y-3">
+        {guide.steps.map((step, i) => (
+          <li key={i} className="flex items-start gap-3 text-sm text-text-body">
+            <span className="w-6 h-6 rounded-full bg-primary-light text-primary text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+              {i + 1}
+            </span>
+            <span className="leading-relaxed pt-0.5">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </Modal>
   );
 }
 
@@ -175,63 +176,61 @@ function HeroVisual() {
       <svg viewBox="0 0 400 300" className="w-full h-full">
         <defs>
           <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#C97885" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#C97885" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f46a4a" stopOpacity="0.15" />
+            <stop offset="100%" stopColor="#f46a4a" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="heroFig1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#C97885" />
-            <stop offset="100%" stopColor="#B06A75" />
+            <stop offset="0%" stopColor="#f46a4a" />
+            <stop offset="100%" stopColor="#e05535" />
           </linearGradient>
           <linearGradient id="heroFig2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#C97885" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#B06A75" stopOpacity="0.4" />
+            <stop offset="0%" stopColor="#6b8a9e" />
+            <stop offset="100%" stopColor="#f46a4a" stopOpacity="0.6" />
           </linearGradient>
         </defs>
 
         <circle cx="200" cy="150" r="140" fill="url(#heroGlow)" />
 
-        <g opacity="0.8">
-          <circle cx="140" cy="110" r="16" fill="url(#heroFig1)" />
-          <path d="M 128 126 Q 140 155 152 126 Z" fill="url(#heroFig1)" />
-          <circle cx="155" cy="130" r="4" fill="#C97885" opacity="0.3" />
-          <circle cx="130" cy="132" r="4" fill="#C97885" opacity="0.3" />
-        </g>
-
-        <g opacity="0.7">
-          <circle cx="260" cy="100" r="14" fill="url(#heroFig2)" />
-          <path d="M 250 114 Q 260 140 270 114 Z" fill="url(#heroFig2)" />
-          <circle cx="265" cy="118" r="3.5" fill="#C97885" opacity="0.25" />
-          <circle cx="245" cy="119" r="3.5" fill="#C97885" opacity="0.25" />
-        </g>
-
-        <g opacity="0.9">
-          <circle cx="160" cy="190" r="15" fill="url(#heroFig1)" />
-          <path d="M 148 205 Q 160 232 172 205 Z" fill="url(#heroFig1)" />
-        </g>
-
-        <g opacity="0.65">
-          <circle cx="240" cy="185" r="13" fill="url(#heroFig2)" />
-          <path d="M 230 198 Q 240 220 250 198 Z" fill="url(#heroFig2)" />
+        {/* Building blocks */}
+        <g opacity="0.85">
+          <rect x="115" y="100" width="28" height="28" rx="4" fill="url(#heroFig1)" />
+          <rect x="117" y="102" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.6" />
+          <rect x="131" y="102" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.4" />
+          <rect x="117" y="116" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.4" />
+          <rect x="131" y="116" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.6" />
         </g>
 
         <g opacity="0.75">
-          <circle cx="200" cy="170" r="12" fill="url(#heroFig1)" />
-          <path d="M 190 182 Q 200 202 210 182 Z" fill="url(#heroFig1)" />
+          <rect x="255" y="92" width="24" height="24" rx="4" fill="url(#heroFig2)" />
+          <rect x="265" y="102" width="14" height="14" rx="2" fill="#feeae3" opacity="0.5" />
         </g>
 
-        <rect x="178" y="80" width="12" height="12" rx="2" fill="#C97885" opacity="0.2" transform="rotate(15 184 86)" />
-        <rect x="230" y="140" width="10" height="10" rx="2" fill="#C97885" opacity="0.15" transform="rotate(-10 235 145)" />
-        <rect x="155" y="148" width="8" height="8" rx="1.5" fill="#C97885" opacity="0.2" transform="rotate(25 159 152)" />
-        <circle cx="220" cy="80" r="4" fill="#C97885" opacity="0.15" />
-        <circle cx="180" cy="140" r="3" fill="#C97885" opacity="0.15" />
+        {/* Teddy bear silhouette */}
+        <g opacity="0.8" transform="translate(175, 155)">
+          <circle cx="0" cy="0" r="18" fill="url(#heroFig1)" />
+          <circle cx="-8" cy="-6" r="5" fill="url(#heroFig1)" />
+          <circle cx="8" cy="-6" r="5" fill="url(#heroFig1)" />
+          <circle cx="-9" cy="-7" r="2" fill="#6b8a9e" />
+          <circle cx="7" cy="-7" r="2" fill="#6b8a9e" />
+          <ellipse cx="0" cy="1" rx="3" ry="2" fill="#6b8a9e" opacity="0.6" />
+        </g>
 
-        <path d="M 120 200 Q 200 240 280 200" stroke="#C97885" strokeWidth="2" fill="none" opacity="0.15" />
-        <path d="M 130 210 Q 200 245 270 210" stroke="#C97885" strokeWidth="1.5" fill="none" opacity="0.1" />
+        {/* Sparkles */}
+        <g opacity="0.5">
+          <path d="M 80 72 Q 83 79 90 82 Q 83 85 80 92 Q 77 85 70 82 Q 77 79 80 72 Z" fill="#f46a4a" />
+          <path d="M 315 62 Q 317 67 322 69 Q 317 71 315 76 Q 313 71 308 69 Q 313 67 315 62 Z" fill="#f46a4a" />
+        </g>
 
-        <circle cx="98" cy="96" r="2.5" fill="#C97885" opacity="0.2" />
-        <circle cx="310" cy="90" r="2" fill="#C97885" opacity="0.15" />
-        <circle cx="90" cy="180" r="2" fill="#C97885" opacity="0.15" />
-        <circle cx="315" cy="185" r="2.5" fill="#C97885" opacity="0.2" />
+        {/* Scattered elements */}
+        <circle cx="105" cy="175" r="5" fill="#f46a4a" opacity="0.5" />
+        <circle cx="295" cy="165" r="4" fill="#6b8a9e" opacity="0.3" />
+        <circle cx="140" cy="225" r="6" fill="#f46a4a" opacity="0.4" />
+        <circle cx="265" cy="220" r="5" fill="#6b8a9e" opacity="0.35" />
+        <rect x="110" y="210" width="12" height="12" rx="3" fill="#6b8a9e" opacity="0.15" transform="rotate(20 116 216)" />
+        <rect x="280" y="130" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.25" transform="rotate(-15 285 135)" />
+
+        <path d="M 100 195 Q 200 255 300 195" stroke="#e6d6ce" strokeWidth="2" fill="none" opacity="0.2" />
+        <path d="M 115 210 Q 200 260 285 210" stroke="#e6d6ce" strokeWidth="1.5" fill="none" opacity="0.15" />
       </svg>
     </div>
   );
@@ -243,26 +242,26 @@ function ProblemVisual() {
       <svg viewBox="0 0 360 180" className="w-full h-auto">
         <defs>
           <linearGradient id="probBefore" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#B5A096" />
-            <stop offset="100%" stopColor="#d4c0b6" />
+            <stop offset="0%" stopColor="#e6d6ce" />
+            <stop offset="100%" stopColor="#fdf2ed" />
           </linearGradient>
           <linearGradient id="probAfter" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#C97885" />
-            <stop offset="100%" stopColor="#B06A75" />
+            <stop offset="0%" stopColor="#f46a4a" />
+            <stop offset="100%" stopColor="#e05535" />
           </linearGradient>
         </defs>
 
         <text x="55" y="18" textAnchor="middle" fontSize="9" fill="#9a867d" fontWeight="600">Scattered</text>
-        <text x="275" y="18" textAnchor="middle" fontSize="9" fill="#C97885" fontWeight="600">Organized</text>
+        <text x="275" y="18" textAnchor="middle" fontSize="9" fill="#f46a4a" fontWeight="600">Organized</text>
 
         <rect x="10" y="28" width="14" height="14" rx="3" fill="url(#probBefore)" />
-        <circle cx="70" cy="38" r="7" fill="#B5A096" />
-        <rect x="30" y="55" width="10" height="10" rx="2" fill="#d4c0b6" />
-        <circle cx="50" cy="60" r="5" fill="#B5A096" />
-        <rect x="12" y="80" width="16" height="8" rx="2" fill="#d4c0b6" />
-        <circle cx="75" cy="82" r="6" fill="#B5A096" />
-        <rect x="40" y="90" width="12" height="12" rx="3" fill="#d4c0b6" />
-        <circle cx="55" cy="42" r="3" fill="#B5A096" opacity="0.6" />
+        <circle cx="70" cy="38" r="7" fill="#e6d6ce" />
+        <rect x="30" y="55" width="10" height="10" rx="2" fill="#fdf2ed" />
+        <circle cx="50" cy="60" r="5" fill="#e6d6ce" />
+        <rect x="12" y="80" width="16" height="8" rx="2" fill="#fdf2ed" />
+        <circle cx="75" cy="82" r="6" fill="#e6d6ce" />
+        <rect x="40" y="90" width="12" height="12" rx="3" fill="#fdf2ed" />
+        <circle cx="55" cy="42" r="3" fill="#e6d6ce" opacity="0.6" />
 
         <g transform="translate(170, 0)">
           <rect x="0" y="30" width="14" height="14" rx="3" fill="url(#probAfter)" opacity="0.4" />
@@ -278,22 +277,27 @@ function ProblemVisual() {
         </g>
 
         <g opacity="0.3">
-          <path d="M 95 50 L 160 50" stroke="#C97885" strokeWidth="1.5" strokeDasharray="4 3" />
-          <polygon points="157,46 165,50 157,54" fill="#C97885" />
+          <path d="M 95 50 L 160 50" stroke="#f46a4a" strokeWidth="1.5" strokeDasharray="4 3" />
+          <polygon points="157,46 165,50 157,54" fill="#f46a4a" />
         </g>
       </svg>
     </div>
   );
 }
 
-function ValueHighlight({ label, index }) {
+function ValueHighlight({ label, subtitle, index }) {
   return (
     <div
-      className="flex items-center gap-3"
+      className="flex items-center gap-4 p-3 rounded-xl hover:bg-surface/60 transition-colors duration-300"
       style={{ animation: `fadeIn 0.5s ease-out ${index * 0.1}s both` }}
     >
-      <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
-      <span className="text-sm sm:text-base text-text-body">{label}</span>
+      <span className="w-10 h-10 rounded-xl bg-primary-light flex items-center justify-center shrink-0">
+        <span className="w-3 h-3 rounded-full bg-primary" />
+      </span>
+      <div>
+        <span className="text-sm font-medium text-text-heading">{label}</span>
+        {subtitle && <p className="text-xs text-text-muted mt-0.5">{subtitle}</p>}
+      </div>
     </div>
   );
 }
@@ -301,7 +305,7 @@ function ValueHighlight({ label, index }) {
 function LandingPage() {
   const { user } = useAuth();
   const [openFAQ, setOpenFAQ] = useState(null);
-  const [activeGuide, setActiveGuide] = useState(null);
+  const [guideModal, setGuideModal] = useState(null);
 
   useEffect(() => {
     const scrollToHash = () => {
@@ -317,11 +321,17 @@ function LandingPage() {
     return () => window.removeEventListener('hashchange', scrollToHash);
   }, []);
 
-  const values = ['Play', 'Explore', 'Learn', 'Make choices', 'Share', 'Develop responsibility'];
+  const values = [
+    { label: 'Play', subtitle: 'Explore the joy of simply being a child' },
+    { label: 'Explore', subtitle: 'Discover new interests through toys and activities' },
+    { label: 'Learn', subtitle: 'Develop skills through guided and independent play' },
+    { label: 'Share', subtitle: 'Experience the value of community and generosity' },
+    { label: 'Grow', subtitle: 'Build responsibility and confidence over time' },
+  ];
   const guideKeys = Object.keys(guideContent);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#E3D4D0] via-surface to-[#E3D4D0]">
+    <div className="min-h-screen bg-gradient-to-b from-page via-surface to-page">
       <LandingNavbar />
 
       <main>
@@ -371,22 +381,22 @@ function LandingPage() {
           </div>
         </section>
 
-        {/* ── ABOUT THE TOY LIBRARY ── */}
+        {/* ── WHY THIS SYSTEM EXISTS ── */}
         <Section id="about" className="bg-surface/50">
           <div className="max-w-3xl mx-auto text-center">
             <ScrollReveal direction="up">
-              <SectionHeading>About the Toy Library</SectionHeading>
+              <SectionHeading>Why This System Exists</SectionHeading>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100}>
               <div className="text-base sm:text-lg text-text-body leading-relaxed mt-6 space-y-5">
                 <p>
-                  This digital platform was created to support a toy library that gives refugee children access to toys, play, and learning opportunities.
+                  This platform supports a toy library that gives refugee children access to toys, play, and learning opportunities.
                 </p>
                 <p>
-                  Behind every session is a community of children, volunteers, administrators, toys, classes, borrowing records, returns, memories, and countless small details that need to be managed.
+                  Behind every session is a lot to manage — students, classes, toys, borrowing, returns, volunteers, memories, and records. When these are spread across spreadsheets and manual records, keeping everything organized becomes harder than it needs to be.
                 </p>
                 <p className="font-medium text-text-heading">
-                  The system brings these processes together in one place, making it easier to organize the work behind the toy library and allowing more attention to remain where it belongs: with the children and the community.
+                  This system brings those processes together in one place, making it easier to manage the work behind the toy library so more attention can remain where it belongs: on the children and the community the toy library exists to serve.
                 </p>
               </div>
             </ScrollReveal>
@@ -400,20 +410,19 @@ function LandingPage() {
               <div>
                 <SectionHeading>More Than Just Toys</SectionHeading>
                 <div className="mt-6 space-y-4 text-base text-text-body leading-relaxed">
-                  <p>For many children, access to toys and opportunities to play is not something that can be taken for granted.</p>
-                  <p>A toy library gives refugee children a space to explore, learn, and simply enjoy being children.</p>
-                  <p>The borrowing system itself teaches responsibility and accountability.</p>
-                  <p>When children borrow a toy, they learn to care for something that belongs to a shared community, return it so another child can enjoy it, and understand that sharing can be more meaningful than ownership.</p>
+                  <p>A toy library is not only about giving children access to toys.</p>
+                  <p>It gives refugee children opportunities to play, explore, learn, create, and share — experiences that support their development and wellbeing.</p>
+                  <p>The borrowing system also supports important values. When children borrow a toy, they learn responsibility and accountability. They learn to care for something that belongs to a shared community, return it for someone else to use, and experience the value of sharing rather than becoming attached to ownership.</p>
                   <p className="font-medium text-text-heading">It is a small system built around a bigger idea: that children deserve access to play, and that sharing can be a form of learning too.</p>
                 </div>
               </div>
             </ScrollReveal>
             <ScrollReveal direction="right" delay={150}>
-              <div className="bg-primary-light/40 rounded-2xl p-8 sm:p-10">
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-5">The toy library gives children opportunities to</p>
-                <div className="space-y-3.5">
+              <div className="bg-primary-light/30 rounded-2xl p-8 sm:p-10 border border-primary/10">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-6">A toy library gives children opportunities to</p>
+                <div className="space-y-2">
                   {values.map((v, i) => (
-                    <ValueHighlight key={v} label={v} index={i} />
+                    <ValueHighlight key={v.label} label={v.label} subtitle={v.subtitle} index={i} />
                   ))}
                 </div>
               </div>
@@ -510,32 +519,65 @@ function LandingPage() {
           </div>
         </Section>
 
-        {/* ── THE PEOPLE WHO MAKE THIS POSSIBLE ── */}
-        <Section id="volunteers">
-          <div className="max-w-3xl mx-auto text-center">
+        {/* ── THE PEOPLE BEHIND THE WORK ── */}
+        <Section id="volunteers" className="bg-surface/50">
+          <div className="max-w-4xl mx-auto text-center">
             <ScrollReveal direction="up">
-              <SectionHeading>The People Who Make This Possible</SectionHeading>
+              <SectionHeading>The People Behind the Work</SectionHeading>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100}>
               <div className="text-base sm:text-lg text-text-body leading-relaxed mt-6 space-y-5">
-                <p>A digital system can help organize the work, but the toy library exists because people and organizations choose to make it possible.</p>
-                <p>To the volunteers who give their time, the people who support the sessions, and <strong className="text-text-heading">ShareAngle</strong> for contributing toys and helping make access to play possible — this project is built around your work.</p>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={200}>
-              <div className="mt-8">
-                {user ? (
-                  <Link to="/dashboard" className="no-underline">
-                    <Button>Go to Dashboard</Button>
-                  </Link>
-                ) : (
-                  <Link to="/register" className="no-underline">
-                    <Button>Register as a Volunteer</Button>
-                  </Link>
-                )}
+                <p>A toy library is powered by people who give their time and care to create meaningful experiences for children.</p>
+                <p>This work is supported by volunteers who help run sessions, administrators who keep everything organized, and partners who make access to play possible.</p>
               </div>
             </ScrollReveal>
           </div>
+
+          <div className="grid md:grid-cols-3 gap-6 mt-12 max-w-4xl mx-auto">
+            {[
+              {
+                title: 'Volunteers',
+                description: 'The people who show up, support the sessions, and help create the experiences that make the toy library a welcoming place for children.',
+              },
+              {
+                title: 'Administrators',
+                description: 'The people who organize the classes, sessions, and records that keep the toy library running smoothly behind the scenes.',
+              },
+              {
+                title: 'ShareAngle',
+                description: 'An organization that contributes toys and support, helping make access to play possible for the children and families the toy library serves.',
+                highlighted: true,
+              },
+            ].map((item, i) => (
+              <ScrollReveal key={item.title} direction="up" delay={i * 100}>
+                <div className={`rounded-xl p-6 h-full border ${
+                  item.highlighted
+                    ? 'bg-primary-light/30 border-primary/20 shadow-sm'
+                    : 'bg-surface/70 border-border hover:shadow-sm'
+                } transition-all duration-200`}>
+                  <h3 className="text-base font-semibold text-text-heading mb-2">{item.title}</h3>
+                  <p className="text-sm text-text-muted leading-relaxed">{item.description}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal direction="up" delay={200}>
+            <div className="mt-10 text-center">
+              <p className="text-sm text-text-muted mb-5 max-w-xl mx-auto">
+                The system includes a volunteer registration process where people can apply to become part of this work. Applications are reviewed by an administrator before access is approved.
+              </p>
+              {user ? (
+                <Link to="/dashboard" className="no-underline">
+                  <Button>Go to Dashboard</Button>
+                </Link>
+              ) : (
+                <Link to="/register" className="no-underline">
+                  <Button>Register as a Volunteer</Button>
+                </Link>
+              )}
+            </div>
+          </ScrollReveal>
         </Section>
 
         {/* ── GETTING STARTED ── */}
@@ -551,8 +593,7 @@ function LandingPage() {
               <ScrollReveal key={key} direction="up" delay={i * 100}>
                 <GuideCard
                   guide={guideContent[key]}
-                  active={activeGuide === key}
-                  onToggle={() => setActiveGuide(activeGuide === key ? null : key)}
+                  onClick={() => setGuideModal(key)}
                 />
               </ScrollReveal>
             ))}
@@ -642,6 +683,12 @@ function LandingPage() {
       </main>
 
       <LandingFooter />
+
+      <GuideModal
+        open={!!guideModal}
+        onClose={() => setGuideModal(null)}
+        guide={guideModal ? guideContent[guideModal] : { title: '', steps: [] }}
+      />
     </div>
   );
 }

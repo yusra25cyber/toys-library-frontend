@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
-  fetchClasses, fetchStudents, fetchSession, createSession,
+  fetchClasses, fetchStudents, createSession,
   fetchAllSessions, fetchAssignments, createAssignment, markReturned, deleteAssignment,
   fetchToyTypes, fetchMemories, createMemory, deleteMemory, fetchSessionsByMonth,
+  uploadToCloudinary,
 } from '../services/api';
-import API from '../services/api';
 import { Card } from '../components/ui/Card';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
@@ -46,6 +46,7 @@ function SessionsPage() {
   const [newSessionDate, setNewSessionDate] = useState('');
   const [confirm, setConfirm] = useState({ open: false, type: '', id: null });
   const [showArchive, setShowArchive] = useState(false);
+  const fileInputRef = useRef(null);
   const canManage = user?.role !== 'viewer';
 
   const [calYear, setCalYear] = useState(new Date().getUTCFullYear());
@@ -65,17 +66,11 @@ function SessionsPage() {
   const loadArchiveSessions = async () => { try { const res = await fetchSessionsByMonth(selectedClass, calYear, calMonth + 1); setSessions(res.data.sessions); } catch { toast.error('Failed to load sessions'); } };
 
   const loadSessionDetail = async (sessionId) => {
-    try {
-      const res = await fetchSession(selectedClass, '');
-      const sessionData = sessions.find(s => s._id === sessionId);
-      setSession(sessionData || res.data.session);
-      loadAssignments(sessionId);
-      loadStudents(selectedClass);
-      loadMemories(sessionId);
-    } catch {
-      setSession(null); setAssignments([]); setMemories([]);
-      loadStudents(selectedClass);
-    }
+    const sessionData = sessions.find(s => s._id === sessionId);
+    if (sessionData) setSession(sessionData);
+    loadAssignments(sessionId);
+    loadStudents(selectedClass);
+    loadMemories(sessionId);
   };
 
   const loadStudents = async (classId) => { try { const res = await fetchStudents(classId); setStudents(res.data.students); } catch { toast.error('Failed to load students'); } };
@@ -162,32 +157,25 @@ function SessionsPage() {
   const handlePhotoUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    setUploading(true);
-    try {
-      const reader = new FileReader();
-      reader.onloadend = async () => {
-        const base64 = reader.result;
-        setPendingPhoto(base64);
-        setCaption('');
-        setShowCaptionModal(true);
-        setUploading(false);
-      };
-      reader.onerror = () => { toast.error('Failed to read file'); setUploading(false); };
-      reader.readAsDataURL(file);
-    } catch { toast.error('Failed to read file'); setUploading(false); }
+    setPendingPhoto(file);
+    setCaption('');
+    setShowCaptionModal(true);
   };
 
   const handleConfirmUpload = async () => {
     if (!pendingPhoto || !selectedSessionId) return;
     setUploading(true);
     try {
-      const uploadRes = await API.post('/upload', { image: pendingPhoto });
-      const imageUrl = uploadRes.data.url;
-      await createMemory({ sessionId: selectedSessionId, classId: selectedClass, imageUrl, caption });
+      const res = await uploadToCloudinary(pendingPhoto);
+      const { secure_url: imageUrl, public_id: publicId } = res.data;
+      await createMemory({ sessionId: selectedSessionId, classId: selectedClass, imageUrl, publicId, caption });
       setPendingPhoto(null); setCaption(''); setShowCaptionModal(false);
       loadMemories(selectedSessionId);
       toast.success('Photo uploaded');
-    } catch { toast.error('Failed to upload photo'); } finally { setUploading(false); }
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.message || 'Failed to upload photo';
+      toast.error(msg);
+    } finally { setUploading(false); }
   };
 
   const handleDeleteMemory = async (id) => { try { await deleteMemory(id); loadMemories(selectedSessionId); } catch { toast.error('Failed to delete photo'); } };
@@ -357,7 +345,7 @@ function SessionsPage() {
                       key={i}
                       className={`min-h-[80px] p-2 border-b border-r border-border transition-colors ${
                         daySession ? 'cursor-pointer hover:bg-primary-light' : ''
-                      } ${isToday ? 'bg-blue-50' : ''}`}
+                      } ${isToday ? 'bg-primary-light/20' : ''}`}
                       onClick={() => { if (daySession) setSelectedSessionId(daySession._id); }}
                     >
                       {day && (
@@ -444,10 +432,10 @@ function SessionsPage() {
             <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold text-text-heading">Memories — {memories.length} photo{memories.length !== 1 ? 's' : ''}</h2>
               {canManage && (
-                <label className="cursor-pointer">
-                  <Button size="sm" disabled={uploading}><Camera size={14} /> {uploading ? 'Uploading...' : 'Upload Photo'}</Button>
-                  <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
-                </label>
+                <>
+                  <Button size="sm" disabled={uploading} onClick={() => fileInputRef.current?.click()}><Camera size={14} /> {uploading ? 'Uploading...' : 'Upload Photo'}</Button>
+                  <input ref={fileInputRef} type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                </>
               )}
             </div>
             {memories.length === 0 ? (
@@ -491,7 +479,7 @@ function SessionsPage() {
       </Modal>
 
       <Modal open={showCaptionModal} onClose={() => { setShowCaptionModal(false); setPendingPhoto(null); }} title="Add Caption">
-        {pendingPhoto && <img src={pendingPhoto} alt="Preview" className="w-full h-40 object-cover rounded-lg mb-4 border border-border" />}
+        {pendingPhoto && <img src={URL.createObjectURL(pendingPhoto)} alt="Preview" className="w-full h-40 object-cover rounded-lg mb-4 border border-border" />}
         <Input placeholder="Caption (optional)..." value={caption} onChange={(e) => setCaption(e.target.value)} className="mb-4" />
         <div className="flex gap-3">
           <Button variant="secondary" className="flex-1" onClick={() => { setShowCaptionModal(false); setPendingPhoto(null); }}>Cancel</Button>

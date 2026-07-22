@@ -2,35 +2,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-page: #E3D4D0;
-  --color-surface: #F6F1EE;
-  --color-surface-alt: #D1C7B8;
-  --color-primary: #C97885;
-  --color-primary-hover: #B06A75;
-  --color-primary-light: #E8BBC4;
-  --color-secondary: #DEA5AB;
-  --color-secondary-light: #F0D4D7;
-  --color-success: #9F8B74;
-  --color-success-light: #EAE3D8;
-  --color-warning: #D4A85C;
-  --color-warning-light: #F6EDDC;
+  --color-page: #fef6f3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fdf2ed;
+  --color-primary: #f46a4a;
+  --color-primary-hover: #e05535;
+  --color-primary-light: #feeae3;
+  --color-secondary: #6b8a9e;
+  --color-secondary-light: #eef4f7;
+  --color-success: #34a86e;
+  --color-success-light: #e6f7ef;
+  --color-warning: #e8a640;
+  --color-warning-light: #fef3e0;
   --color-danger: #d64545;
   --color-danger-light: #fce8e8;
   --color-info: #4f8edb;
   --color-info-light: #e8f0fc;
-  --color-text-heading: #6B5450;
-  --color-text-body: #4B4442;
-  --color-text-muted: #9A867D;
-  --color-border: #B5A096;
-  --color-ring: #C97885;
+  --color-text-heading: #2a1c17;
+  --color-text-body: #5c4a44;
+  --color-text-muted: #9a867d;
+  --color-border: #e6d6ce;
+  --color-ring: #f46a4a;
   --font-family-sans: 'Inter', sans-serif;
 }
 
 body {
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(160deg, #E3D4D0 0%, #E6D8D4 50%, #E3D4D0 100%);
+  background: linear-gradient(160deg, #fef6f3 0%, #fff8f5 50%, #fefaf7 100%);
   background-attachment: fixed;
-  color: #4B4442;
+  color: #5c4a44;
   min-height: 100vh;
 }
 

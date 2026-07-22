@@ -1,9 +1,9 @@
 import { cn } from '../../lib/utils';
 
 const variants = {
-  admin: 'bg-purple-100 text-purple-700 border-purple-200',
-  incharge: 'bg-primary-light text-primary border-primary/20',
+  admin: 'bg-secondary-light text-secondary border-secondary/20',
   volunteer: 'bg-info-light text-info border-info/20',
+  incharge: 'bg-primary-light text-primary border-primary/20',
   viewer: 'bg-surface-alt text-text-muted border-border',
   TAKEN: 'bg-warning-light text-warning border-warning/20',
   RETURNED: 'bg-success-light text-success border-success/20',

@@ -118,8 +118,16 @@ export const deleteFeedback = (id) => API.delete(`/feedback/${id}`);
 // Memories
 export const toggleMemoryLike = (id) => API.post(`/memories/${id}/like`);
 
-// Upload
-export const uploadImage = (data) => API.post('/upload', data);
+// Cloudinary direct upload (client-side, bypasses Vercel payload limit)
+export function uploadToCloudinary(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
+  return axios.post(
+    `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`,
+    formData
+  );
+}
 
 // Analytics
 export const fetchDashboardAnalytics = () => API.get('/analytics/dashboard');

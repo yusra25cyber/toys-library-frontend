@@ -52,7 +52,7 @@ function DashboardPage() {
       });
       setAnalytics(analyticsRes.data);
       setOverdue(overdueRes.data.overdue);
-      setStaff(usersRes.data.users.filter(u => u.role === 'incharge' || u.role === 'volunteer'));
+      setStaff(usersRes.data.users.filter(u => u.role === 'volunteer' || u.role === 'incharge'));
     } catch (err) { toast.error(getErrorMessage(err, 'Failed to load dashboard')); }
     finally { setLoading(false); }
   };
@@ -69,7 +69,7 @@ function DashboardPage() {
       ]);
       const students = studentsRes.flat();
       const allTeachers = teachersRes.data.users.filter(
-        u => (u.role === 'incharge' || u.role === 'volunteer') && u._id !== person._id
+        u => (u.role === 'volunteer' || u.role === 'incharge') && u._id !== person._id
       );
       const sameClassTeachers = allTeachers.filter(t =>
         t.classIds?.some(tc => classIds.includes(tc._id || tc))
@@ -172,13 +172,13 @@ function DashboardPage() {
                 <div className="p-5">
                   <ResponsiveContainer width="100%" height={250}>
                     <BarChart data={analytics.monthlyTrends.map(d => ({ ...d, month: formatMonthKey(d.month) }))}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                       <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                       <YAxis tick={{ fontSize: 11 }} />
                       <Tooltip />
                       <Legend />
-                      <Bar dataKey="borrowed" name="Borrowed" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="returned" name="Returned" fill="#22c55e" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="borrowed" name="Borrowed" fill="var(--color-primary)" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="returned" name="Returned" fill="var(--color-success)" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -192,13 +192,13 @@ function DashboardPage() {
                 <div className="p-5">
                   <ResponsiveContainer width="100%" height={250}>
                     <LineChart data={analytics.monthlyTrends.map(d => ({ ...d, month: formatMonthKey(d.month) }))}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                       <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                       <YAxis tick={{ fontSize: 11 }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="overdue" name="Overdue" stroke="#ef4444" strokeWidth={2} dot={{ r: 3 }} />
-                      <Line type="monotone" dataKey="borrowed" name="Borrowed" stroke="#3b82f6" strokeWidth={2} dot={{ r: 3 }} />
+                      <Line type="monotone" dataKey="overdue" name="Overdue" stroke="var(--color-danger)" strokeWidth={2} dot={{ r: 3 }} />
+                      <Line type="monotone" dataKey="borrowed" name="Borrowed" stroke="var(--color-primary)" strokeWidth={2} dot={{ r: 3 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -213,11 +213,11 @@ function DashboardPage() {
                   <div className="p-5">
                     <ResponsiveContainer width="100%" height={220}>
                       <BarChart data={analytics.popularCategories} layout="vertical" margin={{ left: 40 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                         <XAxis type="number" tick={{ fontSize: 11 }} />
                         <YAxis dataKey="name" type="category" tick={{ fontSize: 11 }} width={100} />
                         <Tooltip />
-                        <Bar dataKey="count" name="Times Borrowed" fill="#f59e0b" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="count" name="Times Borrowed" fill="var(--color-warning)" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
