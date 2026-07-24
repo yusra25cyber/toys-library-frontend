@@ -26,7 +26,7 @@ function ToyTypesPage() {
   const canManage = user?.role !== 'viewer';
   const randomIcons = ['🧸', '🔨', '🎎', '🧩', '🃏', '✏️', '🎲', '🎨', '🚗', '⚽', '🦁', '🎯', '🏀', '🎵'];
 
-  useEffect(() => { loadToyTypes(); }, []);
+  useEffect(() => { document.title = 'Toy Types | Toy Library'; loadToyTypes(); }, []);
 
   const loadToyTypes = async () => {
     try { const res = await fetchToyTypes(); setToyTypes(res.data.toyTypes); } catch {}

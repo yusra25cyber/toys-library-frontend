@@ -37,7 +37,7 @@ function UsersManagementPage() {
     name: '', email: '', password: '', role: 'viewer', classIds: [],
   });
 
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => { document.title = 'Users | Toy Library'; loadData(); }, []);
 
   const loadData = async () => {
     try {

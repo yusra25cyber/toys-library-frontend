@@ -21,7 +21,7 @@ function AuditLogPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [resource, setResource] = useState('');
 
-  useEffect(() => { loadLogs(); }, [page, resource]);
+  useEffect(() => { document.title = 'Audit Log | Toy Library'; loadLogs(); }, [page, resource]);
 
   const loadLogs = async () => {
     setLoading(true);

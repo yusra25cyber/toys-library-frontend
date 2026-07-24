@@ -16,7 +16,7 @@ function ReportsPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => { loadReport(); }, []);
+  useEffect(() => { document.title = 'Reports | Toy Library'; loadReport(); }, []);
 
   const loadReport = async () => {
     try { const res = await fetchReport(); setData(res.data); }

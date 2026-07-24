@@ -38,6 +38,7 @@ function StudentsPage() {
   const canManage = user?.role !== 'viewer';
 
   useEffect(() => {
+    document.title = 'Students | Toy Library';
     loadClasses();
     const classIdFromUrl = searchParams.get('classId');
     const classNameFromUrl = searchParams.get('className');

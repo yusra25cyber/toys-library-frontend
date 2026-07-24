@@ -45,6 +45,7 @@ function UserProfilePage() {
   const fileInputRef = useRef();
 
   useEffect(() => {
+    document.title = isOwnProfile ? 'My Profile | Toy Library' : 'Profile | Toy Library';
     if (profileId) loadProfile();
   }, [profileId]);
 

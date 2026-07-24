@@ -25,7 +25,7 @@ function ClassesPage() {
   const navigate = useNavigate();
   const canManage = user?.role === 'admin';
 
-  useEffect(() => { loadClasses(); }, []);
+  useEffect(() => { document.title = 'Classes | Toy Library'; loadClasses(); }, []);
 
   const loadClasses = async () => {
     try { const res = await fetchClasses(); setClasses(res.data.classes); }

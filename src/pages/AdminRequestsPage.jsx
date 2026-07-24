@@ -21,7 +21,7 @@ function AdminRequestsPage() {
   const [loading, setLoading] = useState(true);
   const [confirm, setConfirm] = useState({ open: false, id: null, type: '' });
 
-  useEffect(() => { loadRequests(); }, []);
+  useEffect(() => { document.title = 'Admin Requests | Toy Library'; loadRequests(); }, []);
 
   const loadRequests = async () => {
     try {

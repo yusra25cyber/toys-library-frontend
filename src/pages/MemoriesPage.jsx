@@ -12,21 +12,21 @@ import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { EmptyState } from '../components/ui/EmptyState';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
-import { Camera, Trash2, ThumbsUp, ArrowLeft } from 'lucide-react';
+import { Camera, Trash2, ThumbsUp, ArrowLeft, Search } from 'lucide-react';
 
 function MemoriesPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [classes, setClasses] = useState([]);
   const [memories, setMemories] = useState([]);
-  const [filters, setFilters] = useState({ classId: '', date: '' });
+  const [filters, setFilters] = useState({ classId: '', date: '', caption: '' });
   const [loading, setLoading] = useState(true);
   const [confirm, setConfirm] = useState({ open: false, id: null });
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalMemories, setTotalMemories] = useState(0);
 
-  useEffect(() => { loadClasses(); loadMemories(); }, []);
+  useEffect(() => { document.title = 'Memories | Toy Library'; loadClasses(); loadMemories(); }, []);
   useEffect(() => { setPage(1); loadMemories(1); }, [filters]);
 
   const loadClasses = async () => {
@@ -69,6 +69,18 @@ function MemoriesPage() {
 
       <Card className="p-5">
         <div className="flex gap-4 flex-wrap">
+          <div className="flex-1 min-w-[200px]">
+            <div className="relative">
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
+              <input
+                type="text"
+                placeholder="Search by caption..."
+                value={filters.caption}
+                onChange={(e) => setFilters({ ...filters, caption: e.target.value })}
+                className="w-full rounded-lg border border-border pl-9 pr-3 py-2 text-sm text-text-body outline-none focus:border-primary bg-page"
+              />
+            </div>
+          </div>
           <div className="flex-1 min-w-[200px]">
             <Select label="Class" value={filters.classId} onChange={(e) => setFilters({ ...filters, classId: e.target.value })} options={[{ value: '', label: 'All Classes' }, ...classes.map((c) => ({ value: c._id, label: c.name }))]} />
           </div>

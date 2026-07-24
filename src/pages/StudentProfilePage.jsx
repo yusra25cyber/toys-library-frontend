@@ -17,7 +17,7 @@ function StudentProfilePage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => { loadProfile(); }, [id]);
+  useEffect(() => { document.title = 'Student Profile | Toy Library'; loadProfile(); }, [id]);
 
   const loadProfile = async () => {
     try { const res = await fetchStudentProfile(id); setData(res.data); }

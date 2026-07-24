@@ -20,7 +20,7 @@ function FeedbackPage() {
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => { loadFeedback(); }, []);
+  useEffect(() => { document.title = 'Feedback | Toy Library'; loadFeedback(); }, []);
 
   const loadFeedback = async () => {
     try {

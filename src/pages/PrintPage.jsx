@@ -21,7 +21,7 @@ function PrintPage() {
   const [loading, setLoading] = useState(false);
   const printRef = useRef();
 
-  useEffect(() => { loadClasses(); loadOverdue(); }, []);
+  useEffect(() => { document.title = 'Print | Toy Library'; loadClasses(); loadOverdue(); }, []);
   useEffect(() => { if (selectedClass) loadSessions(selectedClass); }, [selectedClass]);
   useEffect(() => { if (selectedSession) loadSummary(selectedSession); }, [selectedSession]);
 

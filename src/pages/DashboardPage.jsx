@@ -14,7 +14,7 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { Button } from '../components/ui/Button';
 import { toast } from 'sonner';
 import { getErrorMessage } from '../lib/utils';
-import { BookOpen, Users, Puzzle, AlertTriangle, Calendar, UserPlus, School, Sparkles, Quote, Heart, TrendingUp, BarChart3, RefreshCw } from 'lucide-react';
+import { BookOpen, Users, Puzzle, AlertTriangle, Calendar, UserPlus, School, Sparkles, Quote, Heart, TrendingUp, BarChart3, RefreshCw, Clock } from 'lucide-react';
 
 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -27,11 +27,12 @@ function DashboardPage() {
   const [overdue, setOverdue] = useState([]);
   const [staff, setStaff] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [lastUpdated, setLastUpdated] = useState(null);
   const [popup, setPopup] = useState(null);
   const [popupData, setPopupData] = useState(null);
   const [popupLoading, setPopupLoading] = useState(false);
 
-  useEffect(() => { loadDashboard(); }, []);
+  useEffect(() => { document.title = 'Dashboard | Toy Library'; loadDashboard(); }, []);
 
   const loadDashboard = async () => {
     try {
@@ -53,6 +54,7 @@ function DashboardPage() {
       setAnalytics(analyticsRes.data);
       setOverdue(overdueRes.data.overdue);
       setStaff(usersRes.data.users.filter(u => u.role === 'volunteer' || u.role === 'incharge'));
+      setLastUpdated(new Date());
     } catch (err) { toast.error(getErrorMessage(err, 'Failed to load dashboard')); }
     finally { setLoading(false); }
   };
@@ -136,19 +138,26 @@ function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={`Welcome back, ${user?.name?.split(' ')[0] || 'there'}!`} description="Here's what's happening in your toy library today." />
+      <PageHeader title={`Welcome back, ${user?.name?.split(' ')[0] || 'there'}!`} description="Here's what's happening in your toy library today.">
+        {lastUpdated && (
+          <div className="flex items-center gap-1.5 text-xs text-text-muted mt-1">
+            <Clock size={12} />
+            <span>Last updated: {lastUpdated.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}</span>
+          </div>
+        )}
+      </PageHeader>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Link to="/classes" className="no-underline">
+        <Link to="/classes" className="no-underline animate-fadeIn animate-delay-1">
           <StatCard value={stats.totalClasses} label="Classes" accent="primary" icon={School} />
         </Link>
-        <Link to="/students" className="no-underline">
+        <Link to="/students" className="no-underline animate-fadeIn animate-delay-2">
           <StatCard value={stats.totalStudents} label="Students" accent="success" icon={Users} />
         </Link>
-        <Link to="/toy-types" className="no-underline">
+        <Link to="/toy-types" className="no-underline animate-fadeIn animate-delay-3">
           <StatCard value={stats.totalToyTypes} label="Toy Types" accent="warning" icon={Puzzle} />
         </Link>
-        <Link to="/reports" className="no-underline">
+        <Link to="/reports" className="no-underline animate-fadeIn animate-delay-4">
           <StatCard value={stats.totalOverdue} label="Overdue" accent={stats.totalOverdue > 0 ? 'danger' : 'primary'} icon={AlertTriangle} />
         </Link>
       </div>
@@ -156,10 +165,10 @@ function DashboardPage() {
       {analytics && (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatCard value={analytics.returnRate !== undefined ? `${analytics.returnRate}%` : '-'} label="Return Rate" accent="success" icon={TrendingUp} />
-            <StatCard value={analytics.totalSessions} label="Sessions" accent="info" icon={Calendar} />
-            <StatCard value={analytics.activeStudents} label="Active Students" accent="primary" icon={Users} />
-            <StatCard value={analytics.activeClasses} label="Active Classes" accent="warning" icon={School} />
+            <div className="animate-fadeIn animate-delay-1"><StatCard value={analytics.returnRate !== undefined ? `${analytics.returnRate}%` : '-'} label="Return Rate" accent="success" icon={TrendingUp} /></div>
+            <div className="animate-fadeIn animate-delay-2"><StatCard value={analytics.totalSessions} label="Sessions" accent="info" icon={Calendar} /></div>
+            <div className="animate-fadeIn animate-delay-3"><StatCard value={analytics.activeStudents} label="Active Students" accent="primary" icon={Users} /></div>
+            <div className="animate-fadeIn animate-delay-4"><StatCard value={analytics.activeClasses} label="Active Classes" accent="warning" icon={School} /></div>
           </div>
 
           {analytics.monthlyTrends && analytics.monthlyTrends.length > 0 && (

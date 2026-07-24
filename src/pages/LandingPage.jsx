@@ -308,6 +308,7 @@ function LandingPage() {
   const [guideModal, setGuideModal] = useState(null);
 
   useEffect(() => {
+    document.title = 'Toy Library';
     const scrollToHash = () => {
       if (window.location.hash) {
         setTimeout(() => {

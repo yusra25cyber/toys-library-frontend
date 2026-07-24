@@ -52,7 +52,7 @@ function SessionsPage() {
   const [calYear, setCalYear] = useState(new Date().getUTCFullYear());
   const [calMonth, setCalMonth] = useState(new Date().getUTCMonth());
 
-  useEffect(() => { loadClasses(); loadToyTypes(); }, []);
+  useEffect(() => { document.title = 'Sessions | Toy Library'; loadClasses(); loadToyTypes(); }, []);
 
   useEffect(() => { if (selectedClass) loadSessions(selectedClass); }, [selectedClass]);
 
@@ -409,7 +409,7 @@ function SessionsPage() {
                             {assignment.status === 'TAKEN' && canManage && (
                               <Button size="sm" variant="secondary" onClick={() => handleReturn(assignment._id)}>Mark Returned</Button>
                             )}
-                            {assignment.status === 'RETURNED' && <Badge variant="RETURNED">Returned</Badge>}
+                            {assignment.status === 'RETURNED' && <Badge variant="RETURNED" className="animate-popIn">Returned</Badge>}
                             {assignment.status === 'OVERDUE' && canManage && (
                               <Button size="sm" variant="danger" onClick={() => handleReturn(assignment._id)}>Mark Returned</Button>
                             )}
