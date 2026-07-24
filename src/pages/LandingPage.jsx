@@ -173,65 +173,12 @@ function GuideModal({ open, onClose, guide }) {
 function HeroVisual() {
   return (
     <div className="relative w-full max-w-lg mx-auto aspect-[4/3]" aria-hidden="true">
-      <svg viewBox="0 0 400 300" className="w-full h-full">
-        <defs>
-          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#f46a4a" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#f46a4a" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="heroFig1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f46a4a" />
-            <stop offset="100%" stopColor="#e05535" />
-          </linearGradient>
-          <linearGradient id="heroFig2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#6b8a9e" />
-            <stop offset="100%" stopColor="#f46a4a" stopOpacity="0.6" />
-          </linearGradient>
-        </defs>
-
-        <circle cx="200" cy="150" r="140" fill="url(#heroGlow)" />
-
-        {/* Building blocks */}
-        <g opacity="0.85">
-          <rect x="115" y="100" width="28" height="28" rx="4" fill="url(#heroFig1)" />
-          <rect x="117" y="102" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.6" />
-          <rect x="131" y="102" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.4" />
-          <rect x="117" y="116" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.4" />
-          <rect x="131" y="116" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.6" />
-        </g>
-
-        <g opacity="0.75">
-          <rect x="255" y="92" width="24" height="24" rx="4" fill="url(#heroFig2)" />
-          <rect x="265" y="102" width="14" height="14" rx="2" fill="#feeae3" opacity="0.5" />
-        </g>
-
-        {/* Teddy bear silhouette */}
-        <g opacity="0.8" transform="translate(175, 155)">
-          <circle cx="0" cy="0" r="18" fill="url(#heroFig1)" />
-          <circle cx="-8" cy="-6" r="5" fill="url(#heroFig1)" />
-          <circle cx="8" cy="-6" r="5" fill="url(#heroFig1)" />
-          <circle cx="-9" cy="-7" r="2" fill="#6b8a9e" />
-          <circle cx="7" cy="-7" r="2" fill="#6b8a9e" />
-          <ellipse cx="0" cy="1" rx="3" ry="2" fill="#6b8a9e" opacity="0.6" />
-        </g>
-
-        {/* Sparkles */}
-        <g opacity="0.5">
-          <path d="M 80 72 Q 83 79 90 82 Q 83 85 80 92 Q 77 85 70 82 Q 77 79 80 72 Z" fill="#f46a4a" />
-          <path d="M 315 62 Q 317 67 322 69 Q 317 71 315 76 Q 313 71 308 69 Q 313 67 315 62 Z" fill="#f46a4a" />
-        </g>
-
-        {/* Scattered elements */}
-        <circle cx="105" cy="175" r="5" fill="#f46a4a" opacity="0.5" />
-        <circle cx="295" cy="165" r="4" fill="#6b8a9e" opacity="0.3" />
-        <circle cx="140" cy="225" r="6" fill="#f46a4a" opacity="0.4" />
-        <circle cx="265" cy="220" r="5" fill="#6b8a9e" opacity="0.35" />
-        <rect x="110" y="210" width="12" height="12" rx="3" fill="#6b8a9e" opacity="0.15" transform="rotate(20 116 216)" />
-        <rect x="280" y="130" width="10" height="10" rx="2" fill="#f46a4a" opacity="0.25" transform="rotate(-15 285 135)" />
-
-        <path d="M 100 195 Q 200 255 300 195" stroke="#e6d6ce" strokeWidth="2" fill="none" opacity="0.2" />
-        <path d="M 115 210 Q 200 260 285 210" stroke="#e6d6ce" strokeWidth="1.5" fill="none" opacity="0.15" />
-      </svg>
+      <img
+        src="https://images.pexels.com/photos/36873353/pexels-photo-36873353.jpeg?w=600&q=80"
+        alt="Children playing with toys"
+        className="w-full h-full object-cover rounded-2xl shadow-lg border border-border/50"
+      />
+      <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10" />
     </div>
   );
 }
